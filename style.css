@@ -1,0 +1,337 @@
+/* ============================
+   CSS TEMÁTICO: Troca total de cor
+   Substitua todo o conteúdo do style.css por isto
+   ============================ */
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Variáveis padrão (fallback) ===== */
+:root{
+  --cor-accent: #00bfff;          /* cor de destaque (borda, títulos) */
+  --cor-accent-rgb: 0,191,255;    /* versão RGB para usar em rgba(...) */
+  --cor-text: #e6f9ff;            /* cor do texto principal (legibilidade) */
+  --card-bg: rgba(0,0,0,0.6);
+  --glass-bg: rgba(0,0,0,0.6);
+}
+
+/* ===== Base do body ===== */
+body {
+  font-family: 'Cinzel', serif;
+  background: radial-gradient(circle at top left, #0a0a0a, #000);
+  color: var(--cor-text);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ===== Fundo animado ===== */
+.bg-animado {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  background-size: 400% 400%;
+  animation: mover 10s ease infinite;
+  opacity: 0.25;
+}
+@keyframes mover {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== Cabeçalho ===== */
+.topo {
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 2px solid rgba(var(--cor-accent-rgb),0.35); /* usa cor do tema */
+}
+
+h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 3rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  color: var(--cor-accent); /* título segue o accent */
+  text-shadow: 0 0 15px rgba(var(--cor-accent-rgb),0.6);
+}
+
+/* metadados */
+.dados {
+  text-align: right;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+  margin-top: -2rem;
+}
+
+.alunos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3rem 1rem;
+  margin: 0.5rem 0 1rem 0;
+  color: rgba(255,255,255,0.75);
+}
+
+/* ===== Cards ===== */
+.card {
+  border: 2px solid var(--cor-accent);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(6px);
+  text-align: center;
+  font-weight: bold;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 26px rgba(var(--cor-accent-rgb),0.55); /* fumacinha do tema */
+  cursor: pointer;
+}
+
+/* ===== Menu Superior ===== */
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  border-bottom: 2px solid rgba(var(--cor-accent-rgb),0.35);
+  flex-wrap: wrap;
+}
+
+/* estilo dos botões do menu (reset + visual) */
+.menu button {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  border: 2px solid var(--cor-accent);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  font-weight: bold;
+  color: var(--cor-text);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+/* hover dos botões usa a cor do tema */
+.menu button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(var(--cor-accent-rgb),0.55);
+}
+
+/* botão ativo (quando selecionado) */
+.menu button.ativo {
+  background: rgba(var(--cor-accent-rgb),0.10);
+  box-shadow: 0 0 26px rgba(var(--cor-accent-rgb),0.65);
+  border-color: var(--cor-accent);
+  color: var(--cor-accent);
+}
+
+/* ===== Seção de Conteúdo ===== */
+.conteudo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+/* conteúdo interno do card */
+.conteudo .card {
+  text-align: left;
+  font-weight: normal;
+  max-width: 800px;
+  margin: auto;
+}
+
+/* título das seções */
+.titulo-secao {
+  font-weight: bold;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--cor-accent);
+  text-shadow: 0 0 10px rgba(var(--cor-accent-rgb),0.55);
+}
+
+/* texto centralizado (Contexto) */
+.centralizado {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--cor-text);
+}
+
+/* bloco de imagem */
+.imagem {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px dashed rgba(var(--cor-accent-rgb),0.35);
+  text-align: center;
+  color: rgba(255,255,255,0.65);
+  font-style: italic;
+}
+
+/* ===== Referências ===== */
+.referencias {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-top: 1px dashed rgba(var(--cor-accent-rgb),0.35);
+  font-size: 0.95rem;
+  text-align: left;
+  color: var(--cor-text);
+}
+.referencias h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--cor-accent);
+}
+
+/* ===== Rodapé ===== */
+footer {
+  text-align: center;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.9rem;
+  padding: 1rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(var(--cor-accent-rgb),0.25);
+  background: rgba(0,0,0,0.35);
+}
+
+/* animação fade-in (conteúdo) */
+.fade-in {
+  animation: fadeIn 0.6s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== small helpers ===== */
+.card .dados,
+.card p {
+  color: var(--cor-text);
+}
+
+/* ===== Temas (substituem as variáveis acima) =====
+   Certifique-se que seu JS aplica classes ao <body>:
+   body.classList.add('tema-franca') etc.
+*/
+body.tema-contexto {
+  --cor-accent: #00bfff;
+  --cor-accent-rgb: 0,191,255;
+  --cor-text: #e6f9ff;
+  --card-bg: rgba(0,0,0,0.6);
+}
+body.tema-franca {
+  --cor-accent: #ff7f9f;
+  --cor-accent-rgb: 255,127,159;
+  --cor-text: #fff0f2;
+  --card-bg: rgba(128,0,32,0.12);
+}
+body.tema-alemaes {
+  --cor-accent: #ff4444;
+  --cor-accent-rgb: 255,68,68;
+  --cor-text: #ffecec;
+  --card-bg: linear-gradient(135deg, rgba(178,34,34,0.06), rgba(0,0,0,0.5));
+}
+body.tema-italianos {
+  --cor-accent: #32cd32;
+  --cor-accent-rgb: 50,205,50;
+  --cor-text: #f0fff0;
+  --card-bg: linear-gradient(135deg, rgba(34,139,34,0.06), rgba(255,255,224,0.03));
+}
+body.tema-austriaco {
+  --cor-accent: #ffd700;
+  --cor-accent-rgb: 255,215,0;
+  --cor-text: #fffbe6;
+  --card-bg: rgba(255,215,0,0.06);
+}
+
+/* Aplica card-bg variável onde necessário */
+.card { background: var(--card-bg); }
+
+/* Se você tiver classes antigas .card.franca etc, deixo compatível */
+.card.franca    { border-color: var(--cor-accent); background: rgba(var(--cor-accent-rgb),0.12); }
+.card.alemaes   { border-color: var(--cor-accent); background: rgba(var(--cor-accent-rgb),0.08); }
+.card.italianos { border-color: var(--cor-accent); background: rgba(var(--cor-accent-rgb),0.08); }
+.card.austriaco { border-color: var(--cor-accent); background: rgba(var(--cor-accent-rgb),0.06); }
+
+body.tema-contexto .bg-animado {
+  background: linear-gradient(120deg, #0d47a1, #1976d2, #0d47a1);
+}
+
+body.tema-franca .bg-animado {
+  background: linear-gradient(120deg, #800020, #b03060, #800020);
+}
+
+body.tema-alemaes .bg-animado {
+  background: linear-gradient(120deg, #8b0000, #000000, #8b0000);
+}
+
+body.tema-italianos .bg-animado {
+  background: linear-gradient(120deg, #228b22, #fffacd, #228b22);
+}
+
+body.tema-austriaco .bg-animado {
+  background: linear-gradient(120deg, #ffd700, #f5deb3, #ffd700);
+}
+
+.card.dados {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+  border-style: dashed;
+  padding: 1rem;
+}
+.card.dados ul {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+.card.dados li {
+  margin: 0.2rem 0;
+}
+
+.conteudo {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.card.dados {
+  max-width: 800px;       /* limita a largura */
+  width: 90%;             /* responsivo em telas pequenas */
+  padding: 1.5rem 2rem;   /* espaço interno suficiente */
+  text-align: left;       /* texto alinhado à esquerda */
+  border: 2px dashed var(--cor-tema);
+  border-radius: 0.75rem;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  box-sizing: border-box;
+}
+
+.card.dados .dados p {
+  margin-bottom: 0.5rem;  /* dá espaço entre as linhas */
+  word-wrap: break-word;   /* evita que o texto quebre fora da caixa */
+}
+
+.referencias p a {
+  word-break: break-all; /* quebra o link se for muito longo */
+  color: var(--cor-accent); /* mantém a cor do tema */
+  text-decoration: underline;
+}
+
+.referencias p {
+  word-wrap: break-word; /* permite que o texto quebre normalmente */
+  line-height: 1.6;
+}
